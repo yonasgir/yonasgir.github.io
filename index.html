@@ -1,162 +1,488 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yonas Girma Tessema | Web Developer & Graphic Designer</title>
-<meta name="description" content="Yonas Girma Tessema builds websites, brands and packaging in Dire Dawa, Ethiopia. See Tsegurbet, Pummy Bars, Goro Health Center and more.">
-<meta property="og:title" content="Yonas Girma Tessema">
-<meta property="og:description" content="Websites, brands and packaging from Dire Dawa, Ethiopia.">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://yonasgir.github.io/yonas.jpg">
-<meta name="theme-color" content="#060b16">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%2322d3ee'/><text x='32' y='43' font-family='Arial' font-weight='800' font-size='28' text-anchor='middle' fill='%23060b16'>YG</text></svg>">
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yonas Girma Tessema | Web Developer & Graphic Designer</title>
+    <meta name="description" content="Yonas Girma Tessema is a web developer, graphic designer and social media manager from Dire Dawa, Ethiopia. Creator of the Goro Health Center website (ghcdd.gov.et).">
+    <meta name="author" content="Yonas Girma Tessema">
+    <meta property="og:title" content="Yonas Girma Tessema | Web Developer & Graphic Designer">
+    <meta property="og:description" content="Websites, branding, packaging and social media for businesses and health organizations in Ethiopia.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#060a13">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <script>
+        /* Intro plays on the first visit only (again after 12 hours). Add ?intro to the address to replay it. */
+        (function () {
+            var d = document.documentElement, skip = false;
+            d.classList.add('js');
+            try {
+                var last = +localStorage.getItem('ygt_intro');
+                skip = !/[?&]intro\b/.test(location.search) && last && (Date.now() - last) < 1 * 36e5;
+            } catch (e) {}
+            d.classList.add(skip ? 'skip-intro' : 'is-loading');
+            if (skip) d.classList.add('ready');
+        })();
+    </script>
+    <noscript><style>.preloader{display:none!important}.is-loading{overflow:auto!important}</style></noscript>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%2322d3ee%27/%3E%3Cstop offset=%271%27 stop-color=%27%236d7bff%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-family=%27Arial%27 font-weight=%27700%27 font-size=%2728%27 text-anchor=%27middle%27 fill=%27%23001018%27%3EYG%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <a class="brand" href="#home"><span>YG</span>Yonas Girma</a>
-  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main">
-    <a href="#work">Websites</a>
-    <a href="#design">Design</a>
-    <a href="#about">About</a>
-    <a href="#certificates">Certificates</a>
-    <a class="cta" href="#contact">Contact</a>
-  </nav>
-</header>
-
-<main id="main">
-  <section class="hero wrap" id="home">
-    <div>
-      <h1>Hi, I am <em>Yonas.</em></h1>
-      <p class="lead">I build websites, brands and packaging for businesses and organizations in Dire Dawa, Ethiopia.</p>
-      <div class="actions">
-        <a class="btn" href="#work">See my websites</a>
-        <a class="btn ghost" href="https://t.me/yonigirmaa">Message me on Telegram</a>
-      </div>
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader" role="status" aria-live="polite" aria-label="Loading portfolio">
+        <span class="pre-blob pb1" aria-hidden="true"></span>
+        <span class="pre-blob pb2" aria-hidden="true"></span>
+        <div class="pre-inner">
+            <p class="pre-line" aria-label="Hi, I am Yonas">
+                <span id="preA"></span><span id="preB" class="pre-name"></span><span class="pre-caret" aria-hidden="true"></span><span class="pre-wave" id="preWave" aria-hidden="true">&#128075;</span>
+            </p>
+            <div class="pre-bar" aria-hidden="true"><span id="preBar"></span></div>
+            <p class="pre-hint" aria-hidden="true">getting things ready&hellip;</p>
+        </div>
     </div>
-    <img class="me" src="yonas.jpg" width="800" height="970" alt="Yonas Girma Tessema, smiling, beside a lake">
-  </section>
+    <div class="progress" id="progress" aria-hidden="true"></div>
 
-  <section class="wrap" id="work">
-    <h2>Websites I have built</h2>
-    <p class="sub">All six are online. Open any of them.</p>
+    <a class="skip" href="#main">Skip to content</a>
 
-    <article class="feature">
-      <a class="shot" href="https://tsegurbet.netlify.app/" tabindex="-1" aria-hidden="true"><img src="site-tsegurbet.jpg" width="1200" height="602" alt=""></a>
-      <div>
-        <h3>Tsegurbet <span lang="am">ፀጉር ቤት</span></h3>
-        <p>A barber booking platform, now in Dire Dawa. Customers find a barber nearby, take a place in the queue from home or book a time, and get a message when their turn is close.</p>
-        <a class="go" href="https://tsegurbet.netlify.app/">Open Tsegurbet</a>
-      </div>
-    </article>
+    <header class="header" id="top">
+        <a href="#home" class="brand" aria-label="Yonas Girma Tessema, home">
+            <span class="brand-mark">YG</span>
+            <span class="brand-name">Yonas Girma</span>
+        </a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+            <i class='bx bx-menu'></i>
+        </button>
+        <nav class="nav" id="nav" aria-label="Main">
+            <a href="#home" class="is-active">Home</a>
+            <a href="#about">About</a>
+            <a href="#it">IT &amp; Web</a>
+            <a href="#design">Design</a>
+            <a href="#social">Social Media</a>
+            <a href="#health">Health</a>
+            <a href="#certificates">Certificates</a>
+            <a href="#contact" class="nav-cta">Contact</a>
+        </nav>
+    </header>
 
-    <article class="feature flip">
-      <a class="shot" href="http://www.pummybars.pro.et/" tabindex="-1" aria-hidden="true"><img src="site-pummy.jpg" width="1200" height="602" alt="" loading="lazy"></a>
-      <div>
-        <h3>Pummy Bars</h3>
-        <p>The ordering website for a sesame bar brand made in Dire Dawa. It tells the brand's story, shows the products and takes orders from 50 pieces.</p>
-        <a class="go" href="http://www.pummybars.pro.et/">Open Pummy Bars</a>
-      </div>
-    </article>
+    <main id="main">
 
-    <article class="feature">
-      <a class="shot" href="https://ghcdd.gov.et/Yonas%20Girma%20Tessema/Files/wedding/index.php" tabindex="-1" aria-hidden="true"><img src="site-wedding.jpg" width="1200" height="672" alt="" loading="lazy"></a>
-      <div>
-        <h3>Digital wedding invitation</h3>
-        <p>An invitation in Amharic and English with a countdown, the day's program, a map and a photo gallery. Each guest types their name to find their own invitation and QR pass.</p>
-        <a class="go" href="https://ghcdd.gov.et/Yonas%20Girma%20Tessema/Files/wedding/index.php">Open the invitation</a>
-      </div>
-    </article>
+        <!-- HOME -->
+        <section class="hero" id="home">
+            <div class="wrap hero-grid">
+                <div class="hero-text">
+                    <p class="eyebrow hero-in" style="--d:.05s">Hello, I'm <span class="wave" aria-hidden="true">&#128075;</span></p>
+                    <h1 class="hero-in" style="--d:.15s">Yonas Girma <span class="glow">Tessema</span></h1>
+                    <p class="role hero-in" style="--d:.28s">I build <span id="typed" class="typed" aria-live="off"></span><span class="cursor" aria-hidden="true">|</span></p>
+                    <p class="lead hero-in" style="--d:.4s">Web developer and graphic designer from Dire Dawa, Ethiopia. I built the first Goro Health Center website and I design brands, packaging and posters for businesses.</p>
+                    <div class="hero-actions hero-in" style="--d:.52s">
+                        <a href="#it" class="btn btn-primary"><i class='bx bx-code-alt'></i> View my work</a>
+                        <a href="#contact" class="btn btn-ghost"><i class='bx bx-envelope'></i> Hire me</a>
+                    </div>
+                    <ul class="stats hero-in" style="--d:.64s" aria-label="Highlights">
+                        <li><strong data-count="6">6</strong><span>Websites built</span></li>
+                        <li><strong data-count="3">3</strong><span>Coding certificates</span></li>
+                        <li><strong data-count="2">2</strong><span>Social media accounts managed</span></li>
+                    </ul>
+                </div>
+                <div class="hero-photo hero-in" style="--d:.3s">
+                    <div class="photo-ring">
+                        <div class="photo-inner">
+                            <span class="photo-fallback" aria-hidden="true">YG</span>
+                            <!-- EDIT: put your best photo at img/yonas.jpg -->
+                            <img src="./Images/Yonas/Yonas Girma Tessema.jpg" alt="Portrait of Yonas Girma Tessema" onerror="this.remove()">
+                        </div>
+                    </div>
+                    <div class="float-chip chip-1"><i class='bx bx-code-alt'></i> Web Development</div>
+                    <div class="float-chip chip-2"><i class='bx bx-palette'></i> Graphic Design</div>
+                </div>
+            </div>
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-glow g2" aria-hidden="true"></div>
+        </section>
 
-    <div class="trio">
-      <article>
-        <a class="shot" href="https://ghcdd.gov.et" tabindex="-1" aria-hidden="true"><img src="site-goro.jpg" width="1200" height="676" alt="" loading="lazy"></a>
-        <h3>Goro Health Center</h3>
-        <p>The health center's first official website, with clear information about its services for patients and the community.</p>
-        <a class="go" href="https://ghcdd.gov.et">Open the website</a>
-      </article>
-      <article>
-        <a class="shot" href="https://ghcdd.gov.et/Yonas%20Girma%20Tessema/Files/dire%20dawa%20saint%20micheal/index.html" tabindex="-1" aria-hidden="true"><img src="site-church.jpg" width="1087" height="385" alt="" loading="lazy"></a>
-        <h3>Saint Michael Church</h3>
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="wrap about-grid">
+                <div class="reveal">
+                    <p class="eyebrow">About me</p>
+                    <h2>Technology, design and a <span class="glow">health care</span> background</h2>
+                </div>
+                <div class="about-body reveal">
+                    <p>I'm a IT profesional along side with senior medical laboratory degree. That mix lets me understand how health organizations really work and build digital tools for them that people can actually use.</p>
+                    <p>I built the first website of Goro Health Center in Dire Dawa, and I have since built five more websites. Outside of code I design logos, packaging, posters and video logos for businesses, and I manage social media for organizations and brands.</p>
+                    <ul class="facts">
+                        <li><i class='bx bx-map'></i> Dire Dawa, Ethiopia</li>
+                        <li><i class='bx bx-plus-medical'></i> Senior  Medical Laboratory degree</li>
+                        <li><i class='bx bx-laptop'></i> Information Technology</li>
+                        <li><i class='bx bx-award'></i> Coding certificates</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- IT & WEB -->
+        <section class="section alt" id="it">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <p class="eyebrow">IT &amp; Web Development</p>
+                    <h2>Websites I have <span class="glow">built</span></h2>
+                    <p class="sub">Real websites for real organizations.</p>
+                </div>
+
+                <article class="featured reveal">
+                    <div class="featured-media">
+                        <!-- EDIT: add a screenshot at img/projects/goro-health-center.jpg -->
+                        <img src="./Files/ghcdd website.jpg" alt=" Goro Health Center website" onerror="this.remove()">
+                        <span class="media-fallback" aria-hidden="true"><i class='bx bx-plus-medical'></i></span>
+                    </div>
+                    <div class="featured-body">
+                        <span class="badge">Featured project</span>
+                        <h3>Goro Health Center Website</h3>
+                        <p>The first official health center website for Goro Health Center in Dire Dawa, published at ghcdd.gov.et. It gives patients and the community clear information about the health center and its services.</p>
+                        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                        <a class="btn btn-primary" href="https://ghcdd.gov.et" target="_blank" rel="noopener">Visit website <i class='bx bx-link-external'></i></a>
+                    </div>
+                </article>
+
+                <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))">
+    <article class="card card-demo reveal" tabindex="0" role="button"
+        data-demo="https://ghcdd.gov.et/Yonas%20Girma%20Tessema/Files/dire%20dawa%20saint%20micheal/index.html"
+        data-title="Saint Michael Church Website"
+        aria-label="Open live preview of Saint Michael Church Website">
+        <div class="card-media"><i class='bx bx-laptop'></i>
+            <img src="./Files/saint%20micheal%20church.jpg" alt="" onerror="this.remove()">
+            <span class="play" aria-hidden="true"><i class='bx bx-play'></i></span>
+        </div>
+        <h3>Saint Michael Church Website</h3>
         <p>An Amharic website for the cathedral in Dire Dawa, with its history, Sunday school and news.</p>
-        <a class="go" href="https://ghcdd.gov.et/Yonas%20Girma%20Tessema/Files/dire%20dawa%20saint%20micheal/index.html">Open the website</a>
-      </article>
-      <article>
-        <a class="shot" href="https://ghcdd.gov.et/Yonas%20Girma%20Tessema/Files/Diyo%20website/index.html" tabindex="-1" aria-hidden="true"><img src="site-diyo.jpg" width="1043" height="405" alt="" loading="lazy"></a>
-        <h3>Diyo Popsicle</h3>
-        <p>A colorful brand website for Diyo Popsicle, with the brand's story, products and blog.</p>
-        <a class="go" href="https://ghcdd.gov.et/Yonas%20Girma%20Tessema/Files/Diyo%20website/index.html">Open the website</a>
-      </article>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <span class="card-cta"><i class='bx bx-play-circle'></i> Tap to preview</span>
+    </article>
+
+    <article class="card card-demo reveal" tabindex="0" role="button"
+        data-demo="https://ghcdd.gov.et/Yonas%20Girma%20Tessema/Files/Diyo%20website/index.html"
+        data-title="Diyo Popsicle Website"
+        aria-label="Open live preview of Diyo Popsicle Website">
+        <div class="card-media"><i class='bx bx-laptop'></i>
+            <img src="./Files/diyo%20website.PNG" alt="" onerror="this.remove()">
+            <span class="play" aria-hidden="true"><i class='bx bx-play'></i></span>
+        </div>
+        <h3>Diyo Popsicle Website</h3>
+        <p>The brand website for Diyo Popsicle, with its story, products and blog.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <span class="card-cta"><i class='bx bx-play-circle'></i> Tap to preview</span>
+    </article>
+
+    <article class="card card-demo reveal" tabindex="0" role="button"
+        data-demo="https://tsegurbet.netlify.app/"
+        data-title="Tsegurbet Website"
+        aria-label="Open live preview of Tsegurbet Website">
+        <div class="card-media"><i class='bx bx-laptop'></i>
+            <img src="./Files/tsegurbet%20website.jpg" alt="" onerror="this.remove()">
+            <span class="play" aria-hidden="true"><i class='bx bx-play'></i></span>
+        </div>
+        <h3>Tsegurbet Website</h3>
+        <p>A barber booking platform, now in Dire Dawa. Customers find a barber, join the queue from home or book a time.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <span class="card-cta"><i class='bx bx-play-circle'></i> Tap to preview</span>
+    </article>
+
+    <article class="card card-demo reveal" tabindex="0" role="button"
+        data-demo="https://www.pummybars.pro.et/"
+        data-title="Pummy Bars Website"
+        aria-label="Open live preview of Pummy Bars Website">
+        <div class="card-media"><i class='bx bx-laptop'></i>
+            <img src="./Files/pummy%20bars%20website.jpg" alt="" onerror="this.remove()">
+            <span class="play" aria-hidden="true"><i class='bx bx-play'></i></span>
+        </div>
+        <h3>Pummy Bars Website</h3>
+        <p>The ordering website for a sesame bar brand made in Dire Dawa.</p>
+        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <span class="card-cta"><i class='bx bx-play-circle'></i> Tap to preview</span>
+    </article>
+
+    <article class="card card-demo reveal" tabindex="0" role="button"
+        data-demo="https://ghcdd.gov.et/Yonas%20Girma%20Tessema/Files/wedding/index.php"
+        data-title="Wedding Invitation Website"
+        aria-label="Open live preview of Wedding Invitation Website">
+        <div class="card-media"><i class='bx bx-laptop'></i>
+            <img src="./Files/wedding%20website.jpg" alt="" onerror="this.remove()">
+            <span class="play" aria-hidden="true"><i class='bx bx-play'></i></span>
+        </div>
+        <h3>Wedding Invitation Website</h3>
+        <p>A wedding invitation in Amharic and English with a countdown, map, gallery and a QR pass for each guest.</p>
+        <ul class="tags"><li>PHP</li><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+        <span class="card-cta"><i class='bx bx-play-circle'></i> Tap to preview</span>
+    </article>
+</div>
+
+                <div class="skills reveal">
+                    <h3>Tools I work with</h3>
+                    <ul class="tags big">
+                        <li><i class='bx bxl-html5'></i> HTML</li>
+                        <li><i class='bx bxl-css3'></i> CSS</li>
+                        <li><i class='bx bxl-javascript'></i> JavaScript</li>
+                        <li><i class='bx bxl-python'></i> Python</li>
+                    </ul>
+                </div>
+
+                <div class="cv-box reveal">
+                    <div>
+                        <h3>IT CV</h3>
+                        <p>My experience, education and projects in IT and web development.</p>
+                    </div>
+                    <!-- EDIT: put your IT CV at files/Yonas-Girma-IT-CV.pdf -->
+                    <a class="btn btn-primary" href="index.html" download><i class='bx bx-download'></i>This Website Is my CV</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DESIGN -->
+        <section class="section" id="design">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Graphic Design</p>
+                    <h2>Design for <span class="glow">businesses</span></h2>
+                    <p class="sub">Packaging, posters, brand identities and video logos made for real clients.</p>
+                </div>
+
+                <div class="filters reveal" role="group" aria-label="Filter designs">
+                    <button class="chip is-active" data-filter="all">All</button>
+                    <button class="chip" data-filter="packaging">Packaging</button>
+                    <button class="chip" data-filter="poster">Posters</button>
+                    <button class="chip" data-filter="logo">Logos &amp; Video Logos</button>
+                    <button class="chip" data-filter="other">Other</button>
+                </div>
+
+                <!-- EDIT: put your design inside a tile's <div class="tile-art">, e.g. <img src="./img/design/name.jpg" alt="Describe the design" loading="lazy">
+                     Clicking a tile opens it big. Optional on a <figure>: data-full="./img/design/name-big.jpg" (sharper big version) or data-video="./img/design/logo.mp4" (video logo). -->
+                <div class="gallery" id="gallery">
+                  <!-- PACKAGING -->
+<figure class="tile" data-cat="packaging">
+    <div class="tile-art"><img src="./Images/Poster/diyo-3package.jpg" alt="Diyo Popsicle packaging, three packs" loading="lazy"></div>
+    <figcaption><strong>Diyo Popsicle packs</strong><span>Packaging</span></figcaption>
+</figure>
+<figure class="tile" data-cat="packaging">
+    <div class="tile-art"><img src="./Images/Poster/diyo-pakage.jpg" alt="Diyo Popsicle vanilla package design" loading="lazy"></div>
+    <figcaption><strong>Diyo Vanilla package</strong><span>Packaging</span></figcaption>
+</figure>
+<figure class="tile" data-cat="packaging">
+    <div class="tile-art"><img src="./Images/Poster/pummynuts.jpg" alt="Pummy Nuts chocolate package design" loading="lazy"></div>
+    <figcaption><strong>Pummy Nuts Chocolate</strong><span>Packaging</span></figcaption>
+</figure>
+
+<!-- POSTERS -->
+<figure class="tile" data-cat="poster">
+    <div class="tile-art"><img src="./Images/Poster/diyo-popsicles.jpg" alt="Diyo Popsicles poster" loading="lazy"></div>
+    <figcaption><strong>Diyo Popsicles</strong><span>Poster</span></figcaption>
+</figure>
+
+<figure class="tile" data-cat="poster">
+    <div class="tile-art"><img src="./Images/Poster/diyo-pudding.jpg" alt="Diyo pudding poster" loading="lazy"></div>
+    <figcaption><strong>Diyo Pudding</strong><span>Poster</span></figcaption>
+</figure>
+<figure class="tile" data-cat="poster">
+    <div class="tile-art"><img src="./Images/Poster/hime-jelati.jpg" alt="Hime Jelati poster" loading="lazy"></div>
+    <figcaption><strong>Hime Jelati</strong><span>Poster</span></figcaption>
+</figure>
+
+<figure class="tile" data-cat="poster">
+    <div class="tile-art"><img src="./Images/Poster/pummybars.jpg" alt="Pummy Bar sesame poster, grab yours today" loading="lazy"></div>
+    <figcaption><strong>Grab Your Sesame Today</strong><span>Poster</span></figcaption>
+</figure>
+<figure class="tile" data-cat="poster">
+    <div class="tile-art"><img src="./Images/Poster/pummybars0poster.jpg" alt="Pummy Energy sesame bar poster" loading="lazy"></div>
+    <figcaption><strong>Pummy Energy Bar</strong><span>Poster</span></figcaption>
+</figure>
+
+<!-- LOGO -->
+<figure class="tile" data-cat="logo">
+    <div class="tile-art"><img src="./Images/Poster/mesfin-garage-logo.jpg" alt="Mesfin Garage logo on caps, shirts and mockups" loading="lazy"></div>
+    <figcaption><strong>Mesfin Garage logo</strong><span>Logo</span></figcaption>
+</figure>
+
+<!-- VIDEO: the tile shows the first frame, clicking plays it big -->
+<figure class="tile" data-cat="other" data-video="./Images/Poster/pummy-video.mp4">
+    <div class="tile-art">
+        <video src="./Images/Poster/pummy-video.mp4#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video>
+        <span class="play-badge" aria-hidden="true"><i class='bx bx-play'></i></span>
     </div>
-  </section>
+    <figcaption><strong>Pummy video</strong><span>Video</span></figcaption>
+</figure>
+                </div>
+            </div>
+        </section>
 
-  <section class="band" id="design">
-    <div class="wrap">
-      <h2>Packaging, posters and logos</h2>
-      <p class="sub">Printed and posted work for local brands.</p>
-      <div class="grid">
-        <figure><img src="d-packs.jpg" width="488" height="364" alt="Three Diyo Popsicle packs held in a hand" loading="lazy"><figcaption>Diyo Popsicle packs</figcaption></figure>
-        <figure><img src="d-energy.jpg" width="488" height="364" alt="Pummy sesame energy bar poster" loading="lazy"><figcaption>Pummy energy bar poster</figcaption></figure>
-        <figure><img src="d-mesfin.jpg" width="488" height="364" alt="Mesfin Garage logo on a cap, card and shirt" loading="lazy"><figcaption>Mesfin Garage logo</figcaption></figure>
-        <figure><img src="d-vanilla.jpg" width="488" height="364" alt="Diyo Popsicle vanilla package artwork" loading="lazy"><figcaption>Diyo vanilla package</figcaption></figure>
-        <figure><img src="d-sesame.jpg" width="488" height="364" alt="Poster reading Grab your sesame today" loading="lazy"><figcaption>Pummy sesame poster</figcaption></figure>
-        <figure><img src="d-hime.jpg" width="488" height="364" alt="Hime Jelati ice cream poster" loading="lazy"><figcaption>Hime Jelati poster</figcaption></figure>
-        <figure><img src="d-popsicles.jpg" width="488" height="364" alt="Diyo Popsicles poster with three flavors" loading="lazy"><figcaption>Diyo Popsicles poster</figcaption></figure>
-        <figure><img src="d-pudding.jpg" width="488" height="364" alt="A cup of Diyo Pudding" loading="lazy"><figcaption>Diyo Pudding cup</figcaption></figure>
-        <figure><img src="d-nuts.jpg" width="488" height="364" alt="Pummy Nuts chocolate package artwork" loading="lazy"><figcaption>Pummy Nuts chocolate package</figcaption></figure>
-      </div>
+        <!-- SOCIAL MEDIA -->
+        <section class="section alt" id="social">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Social Media Management</p>
+                    <h2>Brands I <span class="glow">manage</span></h2>
+                    <p class="sub">Content, design and consistent posting for organizations and businesses.</p>
+                </div>
+                <div class="card-grid two">
+                    <article class="card reveal">
+                        <div class="card-media"><img src="./Files/ghcdd website.jpg" alt=" Goro Health Center website" onerror="this.remove()"><i class='bx bx-plus-medical'></i></div>
+                        <h3>Goro Health Center</h3>
+                        <p>Health information and announcements for the community of Dire Dawa, with designed posts and clear messaging.</p>
+                        <ul class="tags"><li>Content</li><li>Design</li><li>Community</li></ul>
+                        <!-- EDIT: add the page link -->
+                        <a class="link" href="https://ghcdd.gov.et/" target="_blank" rel="noopener">[Page link] <i class='bx bx-link-external'></i></a>
+                    </article>
+                    <article class="card reveal">
+                        <div class="card-media"><img src="./Files/pummy-bars.JPG" alt=" pummy bar social media" onerror="this.remove()"><i class='bx bx-share-alt'></i></div>
+                        <h3>Pummy Bar</h3>
+                        <p>Social media management and branded visuals for a bar and company brand.</p>
+                        <ul class="tags"><li>Content</li><li>Branding</li><li>Promotion</li></ul>
+                        <a class="link" href="https://www.instagram.com/pummy_bars?" target="_blank" rel="noopener">[Page link] <i class='bx bx-link-external'></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- HEALTH -->
+        <section class="section" id="health">
+            <div class="wrap health-grid">
+                <div class="reveal">
+                    <p class="eyebrow">Health &amp; Medical Laboratory</p>
+                    <h2>The <span class="glow">health</span> side of my profile</h2>
+                    <p class="sub left">I hold a degree in Medical Laboratory. This is the background behind my work for Goro Health Center and my interest in using technology to improve health services.</p>
+                    <ul class="facts">
+                        <li><i class='bx bx-plus-medical'></i> Degree in Medical Laboratory</li>
+                        <li><i class='bx bx-laptop'></i> Health websites and digital communication</li>
+                        <li><i class='bx bx-share-alt'></i> Health awareness content for social media</li>
+                    </ul>
+                </div>
+                <div class="cv-box vertical reveal">
+                    <div>
+                        <h3>Health CV</h3>
+                        <p>My education, laboratory experience and health sector work.</p>
+                    </div>
+                    <!-- EDIT: put your Health CV at files/Yonas-Girma-Health-CV.pdf -->
+                    <a class="btn btn-primary" href="./Images/Certificate/Yonas_Girma_Tessema_cv.pdf" download><i class='bx bx-download'></i> Download Health CV</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICATES -->
+        <section class="section alt" id="certificates">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <p class="eyebrow">Certificates</p>
+                    <h2>Always <span class="glow">learning</span></h2>
+                    <p class="sub">Coding certificates I have earned.</p>
+                </div>
+                <div class="gallery cert-grid reveal" id="certs">
+                    <!-- EDIT: for each certificate, save the picture as img/certificates/certificate-1.jpg (2, 3 ...),
+                         then change the name, issuer and year. To add another, copy one whole <figure> block. -->
+                    <figure class="tile cert-tile" data-cat="cert">
+                        <div class="tile-art cert-art"><i class='bx bx-award'></i><img src="./Images/Certificate/Data Analysis Certificate.PNG" alt="Certificate 1" loading="lazy" onerror="this.remove()"></div>
+                        <figcaption><strong>[Data Analysis Certificate]</strong><span>[LMIS] &middot; [2025]</span></figcaption>
+                    </figure>
+                    <figure class="tile cert-tile" data-cat="cert">
+                        <div class="tile-art cert-art"><i class='bx bx-award'></i><img src="./Images/Certificate/Programing Certification.PNG" alt="Certificate 2" loading="lazy" onerror="this.remove()"></div>
+                        <figcaption><strong>[Programing Certificate]</strong><span>[LMIS] &middot; [2025]</span></figcaption>
+                    </figure>
+                    <figure class="tile cert-tile" data-cat="cert">
+                        <div class="tile-art cert-art"><i class='bx bx-award'></i><img src="./Images/Certificate/Artificial Intelligence Certificate.PNG" alt="Certificate 3" loading="lazy" onerror="this.remove()"></div>
+                        <figcaption><strong>[Artificial Intelligence Certificate]</strong><span>[LMIS] &middot; [2026]</span></figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRANDS I WORK WITH -->
+        <section class="section brands" id="brands" aria-labelledby="brandsTitle">
+            <div class="wrap section-head reveal">
+                <h2 id="brandsTitle">Brands that <span class="glow">trust me</span></h2>
+                <p class="sub">Businesses and organizations I have worked with.</p>
+            </div>
+
+            <div class="marquee" id="marquee">
+                <ul class="marquee-track">
+                    <!-- EDIT: logos live in img/brands/ (transparent PNG). To add a brand, copy one <li> line and change src and alt.
+                         If a file is missing, the brand name is shown as text instead. -->
+                    <li class="logo-card"><img src="./Images/Brands/goro-health-center.png" width="600" height="600" alt="Goro Health Center" draggable="false" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></li>
+                    <li class="logo-card"><img src="./Images/Brands/pummy-bars.JPG" width="600" height="147" alt="Pummy Bar" draggable="false" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></li>
+                    <li class="logo-card"><img src="./Images/Brands/diyo-popsicle.png" width="507" height="600" alt="Diyo Popsicle" draggable="false" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></li>
+                    <li class="logo-card"><img src="./Images/Brands/mesfin-garage.png" width="600" height="303" alt="Mesfin Garage" draggable="false" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></li>
+                    <li class="logo-card"><img src="./Images/Brands/best-car-diagnosis.png" width="600" height="600" alt="Best Car Diagnosis" draggable="false" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></li>
+                    <li class="logo-card"><img src="./Images/Brands/hime-jelati.png" alt="Hime Jelati" draggable="false" onerror="this.outerHTML='<span>'+this.alt+'</span>'"></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="section contact" id="contact">
+            <div class="wrap contact-box reveal">
+                <p class="eyebrow">Contact</p>
+                <h2>Let's work <span class="glow">together</span></h2>
+                <p class="sub">Need a website, a brand, packaging or someone to run your social media? Send me a message.</p>
+                <div class="contact-actions">
+                    <a class="btn btn-primary" href="mailto:yonasgir0@gmail.com"><i class='bx bx-envelope'></i> yonasgir0@gmail.com</a>
+                    <a class="btn btn-ghost" href="tel:+251949481292"><i class='bx bx-phone'></i> +251 949 481 292</a>
+                </div>
+                <div class="cv-box coffee-box">
+                    <div>
+                        <h3>&#9749; Buy me a coffee</h3>
+                        <p>Like my work? Support me with Telebirr, E-birr or CBE.</p>
+                    </div>
+                    <a class="btn btn-primary" href="pay.html"><i class='bx bx-coffee'></i> Buy me a coffee</a>
+                </div>
+                <div class="socials" aria-label="Find me online">
+                    <a class="social" style="--brand:#ea4335" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yonasgir0@gmail.com" target="_blank" rel="noopener" aria-label="Gmail"><i class='bx bxl-gmail'></i><span>Gmail</span></a>
+                    <a class="social" style="--brand:#0a66c2" href="https://www.linkedin.com/in/yonas-girma" target="_blank" rel="noopener" aria-label="LinkedIn"><i class='bx bxl-linkedin'></i><span>LinkedIn</span></a>
+                    <a class="social" style="--brand:#8957e5" href="https://github.com/yonas27" target="_blank" rel="noopener" aria-label="GitHub"><i class='bx bxl-github'></i><span>GitHub</span></a>
+                    <a class="social" style="--brand:#e1306c" href="https://instagram.com/yonigirmaa" target="_blank" rel="noopener" aria-label="Instagram"><i class='bx bxl-instagram'></i><span>Instagram</span></a>
+                    <a class="social" style="--brand:#26a5e4" href="https://t.me/yonigirmaa" target="_blank" rel="noopener" aria-label="Telegram"><i class='bx bxl-telegram'></i><span>Telegram</span></a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; <span id="year">2026</span> Yonas Girma Tessema. All rights reserved.</p>
+    </footer>
+
+    <a href="#home" class="to-top" id="toTop" aria-label="Back to top"><i class='bx bx-up-arrow-alt'></i></a>
+
+    <!-- DESIGN LIGHTBOX -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Design viewer" hidden>
+        <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close"><i class='bx bx-x'></i></button>
+        <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous design"><i class='bx bx-chevron-left'></i></button>
+        <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next design"><i class='bx bx-chevron-right'></i></button>
+        <figure class="lb-figure">
+            <div class="lb-media" id="lbMedia"></div>
+            <figcaption class="lb-caption"><strong id="lbTitle"></strong><span id="lbMeta"></span></figcaption>
+        </figure>
     </div>
-  </section>
 
-  <section class="wrap split" id="about">
-    <h2>IT, design and a health background</h2>
-    <div>
-      <p>I work in IT and hold a degree in medical laboratory. That mix helps me understand how health organizations really work, and build digital tools for them that people can use.</p>
-      <p>I write HTML, CSS, JavaScript and Python. I also design logos, packaging and posters, and I manage social media for Goro Health Center and <a href="https://www.instagram.com/pummy_bars">Pummy Bars</a>.</p>
-      <p><a href="https://ghcdd.gov.et/Yonas%20Girma%20Tessema/Images/Certificate/Yonas_Girma_Tessema_cv.pdf">Download my health CV (PDF)</a></p>
+    <!-- LIVE PREVIEW MODAL -->
+    <div class="modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoTitle" hidden>
+        <div class="modal-panel">
+            <div class="modal-bar">
+                <strong id="demoTitle" class="modal-title">Preview</strong>
+                <div class="devices" role="group" aria-label="Preview size">
+                    <button type="button" class="dev is-active" data-size="100%" aria-label="Desktop"><i class='bx bx-desktop'></i></button>
+                    <button type="button" class="dev" data-size="820px" aria-label="Tablet"><i class='bx bx-tab'></i></button>
+                    <button type="button" class="dev" data-size="390px" aria-label="Phone"><i class='bx bx-mobile-alt'></i></button>
+                </div>
+                <a class="modal-open" id="demoOpen" href="#" target="_blank" rel="noopener"><i class='bx bx-link-external'></i> <span>New tab</span></a>
+                <button type="button" class="modal-close" id="demoClose" aria-label="Close preview"><i class='bx bx-x'></i></button>
+            </div>
+            <div class="modal-stage">
+                <iframe id="demoFrame" title="Website preview"></iframe>
+                <p class="modal-loading">Loading preview&hellip;</p>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <section class="wrap split" id="certificates">
-    <h2>Certificates</h2>
-    <ul class="certs">
-      <li><b>Artificial Intelligence Fundamentals</b><span>Udacity, December 2024</span></li>
-      <li><b>Programming Fundamentals</b><span>Udacity, September 2024</span></li>
-      <li><b>Data Analysis Fundamentals</b><span>Udacity, August 2024</span></li>
-    </ul>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2>Need a website or a brand?</h2>
-      <p>Tell me what you do and what you need. Telegram is the easiest way to reach me.</p>
-      <div class="actions">
-        <a class="btn dark" href="https://t.me/yonigirmaa">Telegram @yonigirmaa</a>
-        <a class="btn line" href="tel:+251949481292">+251 949 481 292</a>
-        <a class="btn line" href="mailto:yonasgir0@gmail.com">yonasgir0@gmail.com</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="wrap">
-  <span>© 2026 Yonas Girma Tessema</span>
-  <nav aria-label="Social">
-    <a href="https://www.linkedin.com/in/yonas-girma">LinkedIn</a>
-    <a href="https://github.com/yonasgir">GitHub</a>
-    <a href="https://instagram.com/yonigirmaa">Instagram</a>
-    <a href="https://ghcdd.gov.et/Yonas%20Girma%20Tessema/pay.html">Buy me a coffee</a>
-  </nav>
-</footer>
-<script>
-const m=document.querySelector('.menu'),n=document.getElementById('nav');
-const set=o=>{n.classList.toggle('open',o);m.setAttribute('aria-expanded',o);m.textContent=o?'Close':'Menu'};
-m.onclick=()=>set(!n.classList.contains('open'));
-n.onclick=e=>{if(e.target.closest('a'))set(false)};
-</script>
+    <script src="script.js"></script>
 </body>
 </html>
